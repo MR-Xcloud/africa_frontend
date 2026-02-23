@@ -159,9 +159,6 @@ export const ChatContainer = () => {
         { message: 'Lovely, thanks for letting me know.', type: 'bot' },
         { message: 'I’ll make sure the itinerary is comfortable and suitable for everyone.', type: 'bot' },
         { message: 'Which style suits you best?', type: 'bot' },
-        { message: 'Luxury', type: 'bot' },
-        { message: 'Mid- range', type: 'bot' },
-        { message: 'safe/clean/comfortable/affordable', type: 'bot' }
       ]);
       setCurrentStep('style');
     }
@@ -170,8 +167,7 @@ export const ChatContainer = () => {
   const handleStyleSelect = async (style) => {
     await updateLead({ style });
     setChatHistory([
-      { message: 'Excellent choice', type: 'bot' },
-      { message: '✨', type: 'bot' },
+      { message: 'Excellent choice ✨', type: 'bot' },
       { message: 'I’ll design options that match your comfort level and experience expectations.', type: 'bot' },
       { message: 'Anything special you ‘d love to include in your trip (optional)', type: 'bot' }
     ]);

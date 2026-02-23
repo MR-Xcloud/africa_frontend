@@ -14,7 +14,7 @@ export const StepTripType = ({ onSelect, userName }) => {
     },
     {
       id: 'beach',
-      label: 'Beach Holiday (Zanzibar)',
+      label: 'Beach Holiday',
       image: 'https://images.unsplash.com/photo-1769961262833-b048f52633a8?auto=compress&cs=tinysrgb&w=400',
       emoji: '🏖️',
     },

@@ -46,6 +46,8 @@ export const StepDates = ({ onSubmit }) => {
   };
 
   const isValidRange = dateRange.from && dateRange.to;
+  const formattedFrom = dateRange.from ? format(dateRange.from, 'LLL dd, y') : null;
+  const formattedTo = dateRange.to ? format(dateRange.to, 'LLL dd, y') : null;
 
   return (
     <div className="space-y-4">
@@ -77,21 +79,19 @@ export const StepDates = ({ onSubmit }) => {
                 <CalendarIcon className="mr-2 h-4 w-4 flex-shrink-0" />
                 <div className="flex-1">
                   {dateRange.from ? (
-                    dateRange.to ? (
-                      <div className="space-y-1">
-                        <div className="font-semibold text-[#2C5F63]">
-                          {format(dateRange.from, 'LLL dd, y')} - {format(dateRange.to, 'LLL dd, y')}
-                        </div>
+                    <div className="space-y-1">
+                      <div className="font-semibold text-[#2C5F63]">
+                        From: {formattedFrom}
+                      </div>
+                      <div className="text-sm text-[#2C5F63]">
+                        To: {formattedTo || 'Select end date'}
+                      </div>
+                      {dateRange.to && (
                         <div className="text-xs text-gray-500">
                           {Math.ceil((dateRange.to - dateRange.from) / (1000 * 60 * 60 * 24))} days
                         </div>
-                      </div>
-                    ) : (
-                      <div>
-                        <div>{format(dateRange.from, 'LLL dd, y')}</div>
-                        <div className="text-xs text-gray-500">Select end date</div>
-                      </div>
-                    )
+                      )}
+                    </div>
                   ) : (
                     <span>Pick your travel dates</span>
                   )}
@@ -102,7 +102,18 @@ export const StepDates = ({ onSubmit }) => {
               className="w-auto p-4 bg-white rounded-2xl shadow-xl border border-gray-200"
               align="start"
             >
-              <div className="flex justify-center">
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-lg border border-gray-200 bg-gray-50 p-2 text-sm">
+                    <span className="block text-xs text-gray-500">From</span>
+                    <span className="font-medium text-gray-800">{formattedFrom || 'Not selected'}</span>
+                  </div>
+                  <div className="rounded-lg border border-gray-200 bg-gray-50 p-2 text-sm">
+                    <span className="block text-xs text-gray-500">To</span>
+                    <span className="font-medium text-gray-800">{formattedTo || 'Not selected'}</span>
+                  </div>
+                </div>
+                <div className="flex justify-center">
                 <Calendar
                   mode="range"
                   selected={dateRange}
@@ -112,6 +123,7 @@ export const StepDates = ({ onSubmit }) => {
                   data-testid="date-calendar"
                   className="rounded-xl bg-white"
                 />
+                </div>
               </div>
             </PopoverContent>
           </Popover>

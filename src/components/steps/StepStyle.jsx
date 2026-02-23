@@ -39,11 +39,6 @@ export const StepStyle = ({ onSelect }) => {
 
   return (
     <div className="space-y-4">
-      <MessageBubble
-        message="What style of travel suits you best?"
-        type="bot"
-      />
-
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

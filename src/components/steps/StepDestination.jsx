@@ -5,6 +5,7 @@ import { Check } from 'lucide-react';
 
 export const StepDestination = ({ onSubmit }) => {
   const [selected, setSelected] = useState([]);
+  const NOT_SURE_ID = 'not_sure';
 
   const destinations = [
     { id: 'kenya', label: 'Kenya', flag: '🇰🇪' },
@@ -16,9 +17,16 @@ export const StepDestination = ({ onSubmit }) => {
   ];
 
   const toggleDestination = (id) => {
-    setSelected((prev) =>
-      prev.includes(id) ? prev.filter((d) => d !== id) : [...prev, id]
-    );
+    setSelected((prev) => {
+      if (id === NOT_SURE_ID) {
+        return prev.includes(NOT_SURE_ID) ? [] : [NOT_SURE_ID];
+      }
+
+      const withoutNotSure = prev.filter((d) => d !== NOT_SURE_ID);
+      return withoutNotSure.includes(id)
+        ? withoutNotSure.filter((d) => d !== id)
+        : [...withoutNotSure, id];
+    });
   };
 
   const handleContinue = () => {

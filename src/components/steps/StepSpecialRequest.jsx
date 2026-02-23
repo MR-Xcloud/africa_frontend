@@ -19,16 +19,6 @@ export const StepSpecialRequest = ({ onSubmit }) => {
 
   return (
     <div className="space-y-4">
-      <MessageBubble
-        message="Do you have any special requests or preferences for your trip? (Optional)"
-        type="bot"
-      />
-      <MessageBubble
-        message="This could be dietary requirements, celebration occasions, accessibility needs, or anything else we should know."
-        type="bot"
-        delay={0.2}
-      />
-
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -57,14 +47,6 @@ export const StepSpecialRequest = ({ onSubmit }) => {
         </div>
 
         <div className="flex gap-3">
-          <Button
-            onClick={handleSkip}
-            variant="outline"
-            className="flex-1 rounded-full"
-            data-testid="skip-special-request"
-          >
-            Skip
-          </Button>
           <Button
             onClick={handleSubmit}
             className="flex-1 bg-[#2C5F63] hover:bg-[#234B4E] text-white rounded-full"

@@ -28,7 +28,7 @@ export const StepConfirmation = ({ referenceId, onStartOver }) => {
         </p>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-lg p-6 w-full max-w-md border border-[#E69F5C]/20">
+      {/* <div className="bg-white rounded-2xl shadow-lg p-6 w-full max-w-md border border-[#E69F5C]/20">
         <p className="text-sm text-gray-500 uppercase tracking-wide mb-2">Your Reference ID</p>
         <p
           className="text-2xl font-bold text-[#2C5F63] font-mono"
@@ -39,7 +39,7 @@ export const StepConfirmation = ({ referenceId, onStartOver }) => {
         <p className="text-sm text-gray-500 mt-3">
           Please save this ID for your records. You can use it to track your inquiry.
         </p>
-      </div>
+      </div> */}
 
       <div className="pt-6">
         <Button
